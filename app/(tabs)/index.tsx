@@ -5,7 +5,7 @@ import {
   Text, TextInput, TouchableOpacity, View,
 } from 'react-native';
 
-const BACKEND = 'https://lyriqs-backend-production.up.railway.app';
+const BACKEND = 'https://lyriqs-production.up.railway.app';
 const { width: SW, height: SH } = Dimensions.get('window');
 const GENRES = ['Rap FR','R&B','Pop','Drill','Afro','Trap','Variété','Soul','Jazz','Électro','Gospel','Funk','Reggae'];
 
@@ -383,25 +383,20 @@ export default function App() {
 
       {activeTab === 'search' ? (
         <View style={{ flex:1 }}>
-
-          {/* LOGO centré horizontalement, position animée verticalement */}
           <Animated.View style={[s.logoWrap, { top:logoTopAnim, alignItems: position < 2 ? 'center' : 'flex-start', paddingLeft: position === 2 ? 22 : 0 }]}>
             <Animated.Text style={[s.logo, { fontSize:logoSizeAnim, color:'#ccc' }]}>
               Lyri<Text style={{ color:accent }}>qs</Text>
             </Animated.Text>
           </Animated.View>
 
-          {/* BURGER */}
           <Animated.View style={[s.burgerWrap, { opacity:menuOpacity }]}>
             <TouchableOpacity onPress={() => setMenuOpen(true)} style={s.menuBtnWrap}>
               {[0,1,2].map(i => <View key={i} style={[s.menuLineIcon,{backgroundColor:'#999'}]} />)}
             </TouchableOpacity>
           </Animated.View>
 
-          {/* BARRE — suit le logo */}
           <Animated.View style={[s.barWrap, { opacity:barOpacity, top:logoTopAnim }]}>
             <View style={{ height: position === 2 ? 38 : 54 }} />
-
             <Animated.View style={{ transform:[{translateX:shakeAnim}] }}>
               <TouchableOpacity activeOpacity={1} onPress={onBarPress}
                 style={[s.mainBar, { borderColor: keywordError?'#EF4444':accentLight }]}>
@@ -476,13 +471,11 @@ export default function App() {
             </Animated.View>
           </Animated.View>
 
-          {/* Zone cliquable état 0 */}
           {position === 0 && (
             <TouchableOpacity style={StyleSheet.absoluteFillObject} activeOpacity={1}
               onPress={() => slideTo(1, () => { inputRef.current?.focus(); setFiltersOpen(true); })} />
           )}
 
-          {/* RÉSULTATS */}
           <Animated.View style={[s.resultsWrap, { opacity:tabFade }]}>
             {loading
               ? <LoadingAnimation accent={accent} />

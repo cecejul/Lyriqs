@@ -230,9 +230,10 @@ export default function App() {
   const [keywordError, setKeywordError] = useState(false);
   const [position, setPosition]         = useState<0|1|2>(0);
 
+  // ← CHANGEMENT : barOpacity commence à 1 pour être visible dès le départ
   const logoTopAnim    = useRef(new Animated.Value(LOGO_TOP_0)).current;
   const logoSizeAnim   = useRef(new Animated.Value(LOGO_SIZE_0)).current;
-  const barOpacity     = useRef(new Animated.Value(0)).current;
+  const barOpacity     = useRef(new Animated.Value(1)).current;
   const menuOpacity    = useRef(new Animated.Value(0)).current;
   const filtersOpacity = useRef(new Animated.Value(0)).current;
   const resultsFade    = useRef(new Animated.Value(0)).current;
@@ -265,7 +266,7 @@ export default function App() {
     Animated.parallel([
       Animated.timing(logoTopAnim,     { toValue:logoTop,    duration:500, easing:Easing.out(Easing.cubic), useNativeDriver:false }),
       Animated.timing(logoSizeAnim,    { toValue:logoSize,   duration:450, easing:Easing.out(Easing.cubic), useNativeDriver:false }),
-      Animated.timing(barOpacity,      { toValue:pos>0?1:0,  duration:400, useNativeDriver:false }),
+      // ← CHANGEMENT : la barre reste toujours visible (opacity 1), les filtres apparaissent à pos > 0
       Animated.timing(menuOpacity,     { toValue:pos>0?1:0,  duration:400, useNativeDriver:false }),
       Animated.timing(filtersOpacity,  { toValue:pos>0?1:0,  duration:350, useNativeDriver:false }),
     ]).start(() => cb && cb());
